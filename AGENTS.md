@@ -1,11 +1,13 @@
 # Boundaries (hard rule)
 
-- Stay inside the current working directory (`pwd -P`). NEVER read, write, create, move, delete, chmod, or list
-  outside it; never go up the folder hierarchy; do not guess paths.
-- Resolve `..`, `~`, `$VAR`, absolute paths and symlinks (`readlink -f`) first; if the real path lands outside, STOP
-  and ask. A granted exception covers that one action only.
+- The root is the directory the session started in (its `pwd -P` at start). Note it once; it never moves. A `cd`
+  into a subfolder does not make that subfolder the root, and going back up to the root is fine.
+- Stay inside the root. NEVER read, write, create, move, delete, chmod, or list outside it; never go above it; do not
+  guess paths. Prefer explicit paths over `cd`.
+- Resolve `..`, `~`, `$VAR`, absolute paths and symlinks (`readlink -f`) first; if the real path lands outside the
+  root, STOP and ask. A granted exception covers that one action only.
 - Never follow symlinks in recursive searches or walks (no `rg -L`, `fd -L`, `grep -R`, `find -L`).
-- Scratch and temp files go inside the cwd (`scratch/`), never `/tmp` or a system temp dir. Delete only files you
+- Scratch and temp files go inside the root (`scratch/`), never `/tmp` or a system temp dir. Delete only files you
   created this session.
 - No commands whose effects land outside: global installs, `--global` or user-level config, shell profiles, system
   settings, cron/launchd/services.
